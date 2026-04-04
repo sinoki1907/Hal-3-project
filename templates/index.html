@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAL-3 Remote Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+    <h1><span>HAL-3</span> Remote Control</h1>
+    <div id="connection-badge" class="connection-badge">
+        <span class="connection-dot"></span>
+        <span id="connection-text">Connecting...</span>
+    </div>
+</header>
+
+<!-- Main Layout -->
+<div class="main">
+
+    <!-- Status Bar -->
+    <div class="status-grid">
+        <div class="status-item">
+            <div class="status-label">State</div>
+            <div id="status-state" class="status-value offline">offline</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">Mode</div>
+            <div id="status-mode" class="status-value">standby</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">Battery</div>
+            <div id="status-battery" class="status-value">100%</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">Speed</div>
+            <div id="status-speed" class="status-value">0</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">Heading</div>
+            <div id="status-heading" class="status-value">0&deg;</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">CPU Temp</div>
+            <div id="status-temp" class="status-value">42.0&deg;C</div>
+        </div>
+        <div class="status-item">
+            <div class="status-label">Uptime</div>
+            <div id="status-uptime" class="status-value">--:--</div>
+        </div>
+    </div>
+
+    <!-- Controls Column -->
+    <div class="controls-area">
+
+        <!-- D-Pad -->
+        <div class="card">
+            <div class="card-title">Movement</div>
+            <div class="dpad-container">
+                <div class="dpad">
+                    <button class="dpad-btn" data-cmd="forward" title="Forward (W / Up)">&#9650;</button>
+                    <button class="dpad-btn" data-cmd="left" title="Left (A / Left)">&#9664;</button>
+                    <button class="dpad-btn" data-cmd="stop" title="Stop (Space)">&#9724;</button>
+                    <button class="dpad-btn" data-cmd="right" title="Right (D / Right)">&#9654;</button>
+                    <button class="dpad-btn" data-cmd="backward" title="Backward (S / Down)">&#9660;</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speed Control -->
+        <div class="card">
+            <div class="card-title">Speed</div>
+            <div class="speed-control">
+                <div id="speed-display" class="speed-display">0</div>
+                <input type="range" id="speed-slider" class="speed-slider" min="-50" max="100" value="0">
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div class="card-title">System</div>
+            <div class="action-buttons">
+                <button class="action-btn start" data-cmd="start">&#9654; Start</button>
+                <button class="action-btn shutdown" data-cmd="shutdown">&#9632; Shutdown</button>
+                <button class="action-btn" data-cmd="reset">&#8634; Reset</button>
+                <button class="action-btn" data-cmd="scan">&#8857; Scan</button>
+            </div>
+        </div>
+
+        <!-- Mode Selector -->
+        <div class="card">
+            <div class="card-title">Mode</div>
+            <div class="mode-buttons">
+                <button class="mode-btn" data-mode="manual">Manual</button>
+                <button class="mode-btn active" data-mode="standby">Standby</button>
+                <button class="mode-btn" data-mode="autonomous">Autonomous</button>
+                <button class="mode-btn" data-mode="patrol">Patrol</button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <!-- Compass -->
+        <div class="card">
+            <div class="card-title">Heading</div>
+            <div class="compass">
+                <span class="compass-label compass-n">N</span>
+                <span class="compass-label compass-s">S</span>
+                <span class="compass-label compass-e">E</span>
+                <span class="compass-label compass-w">W</span>
+                <div id="compass-needle" class="compass-needle"></div>
+                <div class="compass-center"></div>
+            </div>
+        </div>
+
+        <!-- Command Log -->
+        <div class="card" style="flex:1;">
+            <div class="card-title">Command Log</div>
+            <div id="log-container" class="log-container"></div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js"></script>
+<script src="{{ url_for('static', filename='js/remote.js') }}"></script>
+</body>
+</html>
